@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Modify this file to customize your launch splash screen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" />
+
+    <item
+        android:width="160dp"
+        android:height="60dp"
+        android:drawable="@mipmap/loading_top"
+        android:gravity="top|center"
+        android:top="90dp" />
+
+    <item
+        android:width="360dp"
+        android:height="360dp"
+        android:drawable="@mipmap/loading_center"
+        android:gravity="center" />
+
+    <item
+        android:width="128dp"
+        android:height="48dp"
+        android:bottom="40dp"
+        android:drawable="@mipmap/loading_bottom"
+        android:gravity="bottom|center" />
+
+</layer-list>

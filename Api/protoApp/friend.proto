@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option go_package = "./protocol"; // 包名声明符
+
+enum Friend {
+    IdPushAddFriend = 0;
+    IdPushAgreeFriend = 1;
+}
+
+message PushAddFriend {
+    int32 userId = 1; //对方id
+    string username = 2; //对方用户名
+}
+
+message PushAgreeFriend {
+    int32 userId = 1;//对方id
+    string username = 2;//对方用户名
+}

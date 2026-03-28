@@ -1,0 +1,167 @@
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterRoot = localProperties.getProperty('flutter.sdk')
+if (flutterRoot == null) {
+    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+
+android {
+    compileSdkVersion 33
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+        main {
+            jniLibs.srcDirs = ['src/main/libs']
+        }
+    }
+
+    defaultConfig {
+        applicationId "top.whisper.water"
+        minSdkVersion 26
+        targetSdkVersion 33
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled = true
+        ndk {
+            abiFilters 'arm64-v8a'  //兼容cpu架构
+        }
+
+        dexOptions {
+            incremental true
+        }
+
+        resValue "string", "app_name", "water-dev"
+        buildConfigField "String", "PlatformType", "\"dev\""
+        buildConfigField "String", "ChannelId", "\"100000\""
+    }
+
+    signingConfigs {
+        release {
+            storePassword 'ks@water'
+            keyPassword 'alias@water'
+            keyAlias = 'water'
+            storeFile file('../water.jks')
+        }
+    }
+
+    repositories {
+        flatDir {
+            dirs project(':app').file('libs')
+        }
+    }
+
+//    buildTypes {
+//        release {
+//            zipAlignEnabled true
+//            shrinkResources false
+//            signingConfig signingConfigs.debug
+////            signingConfig signingConfigs.release
+//            //proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "${rootDir}" + File.separator + "proguard-rules.pro"
+//        }
+//        debug {
+//            signingConfig signingConfigs.debug
+//        }
+//    }
+
+//    flavorDimensions "package", "channel"
+//    productFlavors {
+//        water {
+//            dimension "package"
+//            applicationId "top.whisper.water"
+//        }
+//        pro {
+//            dimension "channel"
+//            resValue "string", "app_name", "water"
+//            buildConfigField "String", "PlatformType", "\"pro\""
+//            buildConfigField "String", "ChannelId", "\"100000\""
+//        }
+//        sit {
+//            dimension "channel"
+//            resValue "string", "app_name", "water-sit"
+//            buildConfigField "String", "PlatformType", "\"sit\""
+//            buildConfigField "String", "ChannelId", "\"100000\""
+//        }
+//
+//        dev {
+//            dimension "channel"
+//            resValue "string", "app_name", "water-dev"
+//            buildConfigField "String", "PlatformType", "\"dev\""
+//            buildConfigField "String", "ChannelId", "\"100000\""
+//        }
+//    }
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == 'release') {
+            variant.outputs.all { output ->
+                def outputFile = output.outputFile
+                if (outputFile != null && outputFile.name.endsWith('.apk')) {
+                    def flavorName = "";
+                    for (i in 0..<variant.productFlavors.size()) {
+                        flavorName += variant.productFlavors[i].name
+                    }
+                    //def fileName = "${rootProject.ext.info.appName}_${variant.productFlavors[0].name}_v${defaultConfig.versionName}_c${defaultConfig.versionCode}_d${new Date().format("MM_dd_HH_mm")}.apk"
+                    def fileName = "${flavorName}_v${defaultConfig.versionName}_c${defaultConfig.versionCode}_d${new Date().format("MM.dd_HH.mm")}.apk"
+                    output.outputFileName = fileName
+                }
+            }
+        } else {
+            variant.outputs.all { output ->
+                def outputFile = output.outputFile
+                if (outputFile != null && outputFile.name.endsWith('.apk')) {
+                    def flavorName = "";
+                    for (i in 0..<variant.productFlavors.size()) {
+                        flavorName += variant.productFlavors[i].name
+                    }
+                    //def fileName = "${rootProject.ext.info.appName}_${variant.productFlavors[0].name}_${variant.buildType.name}_v${defaultConfig.versionName}_${new Date().format("MM_dd_HH_mm")}.apk"
+                    def fileName = "${flavorName}_${variant.buildType.name}_v${defaultConfig.versionName}_c${defaultConfig.versionCode}_${new Date().format("MM.dd_HH.mm")}.apk"
+                    output.outputFileName = fileName
+                }
+            }
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+//    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'androidx.annotation:annotation:1.6.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation "androidx.multidex:multidex:2.0.1"
+    implementation 'com.blankj:utilcodex:1.31.0'
+    implementation 'com.google.code.gson:gson:2.8.9'
+    implementation 'com.github.gzu-liyujiang:Android_CN_OAID:4.2.4'
+    implementation 'commons-codec:commons-codec:1.11'
+    implementation "me.leolin:ShortcutBadger:1.1.22@aar"
+}

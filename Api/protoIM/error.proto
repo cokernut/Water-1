@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option go_package = "./protocol"; // 包名声明符
+
+enum Error {
+    IdErrorMsg = 0;
+}
+
+message ErrorMsg {
+    uint32 code = 1;
+    uint32 reqModuleId = 2;
+    uint32 reqMessageId = 3;
+}
+

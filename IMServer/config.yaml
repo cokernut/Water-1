@@ -1,0 +1,26 @@
+name: "water_im"
+mode: "dev"
+port: 6000
+start_time: "2025-01-26"
+machineId: 1
+log:
+  level: "debug"
+  sfuLogLevel: 0  # 0 - INFO 1 - DEBUG 2 - TRACE
+  filename: "water_im.log"
+  max_size: 200
+  max_age: 30
+  max_backups: 7
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  user: "water"
+  password: "123456"
+  dbname: "water"
+  max_open_connection: 200
+  max_idle_connection: 10
+redis:
+  host: 127.0.0.1
+  passowrd: "123456"
+  port: 6379
+  db: 1
+  pool_size: 0

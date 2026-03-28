@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package = "./protocol"; // 包名声明符
+
+enum Module {
+  IdHeartbeat = 0;
+  IdError = 1;
+  IdChat = 2;
+  IdFriend = 3;
+}
+
+// 通用消息体
+message Common {
+	uint32  moduleId = 1;
+  uint32  protocolId = 2;
+	uint32  reqId = 3;
+	string  time = 4;
+	bytes  data = 5;
+}
+
+message Empty {}

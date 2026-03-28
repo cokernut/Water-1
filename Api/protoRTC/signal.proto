@@ -1,0 +1,194 @@
+syntax = "proto3";
+
+// option go_package = ".;rpc"; // 包名声明符
+option go_package = "./protocol"; // 包名声明符
+
+enum Signal {
+    IdCreateReq = 0;  //创建房间
+    IdCreateResp = 1; //
+    IdJoinReq = 2;  //加入房间
+    IdJoinResp = 3;     //加入房间结果
+    IdLeaveReq = 4;     //离开房间
+    IdLeaveResp = 5;       //离开房间结果
+    IdPushUserJoin = 6;   //其他用户加入了房间
+    IdPushUserLeave = 7; //其他用户离开房间
+    IdOfferReq = 8;            //发起offer
+    IdOfferResp = 9;        //收到Offer的answer
+    IdPushOffer = 10;       //推送Offer
+    IdAnswerMsg = 11;       //发送answer
+    IdTrickle = 12;     //客户端trickle
+    IdMessageReq = 13;     //发消息
+    IdMessageResp = 14;     //
+    IdCallReq = 15;     //拨打
+    IdCallResp = 16;    //
+    IdPushCall = 17;    //拨打推送
+    IdAcceptReq = 18;   //接通
+    IdAcceptResp = 19;
+    IdRejectReq = 20;   //拒接
+    IdRejectResp = 21;   //
+    IdCallResult = 22;   //呼叫结果，接听、拒绝，推送给拨打方
+    IdHangupReq = 23;  //挂断
+    IdHangupResp = 24; //
+    IdPushHangup = 25; //挂断推送
+}
+
+enum SignalResult {
+    Fail = 0;       //失败
+    Success = 1;    //成功
+    Full = 2;       //房间已满
+    Accept = 3;     //接听
+    Reject = 4;     //拒绝
+    Cancel = 5;     //取消
+    TimeOut = 6;    //超时
+    NetError = 7;   //网络问题
+    Outline = 8;    //离线
+    Bebusy = 9;     //忙碌
+}
+
+message CreateReq {
+    string offer = 1;
+	string joinConfig = 2;
+}
+
+message CreateResp {
+    SignalResult result = 1;
+    string roomId = 2;
+}
+
+message JoinReq {
+    string roomId =1;
+    string userId = 2;
+    string offer = 3;
+	string joinConfig = 4;
+}
+
+message JoinResp {
+    SignalResult result = 1;
+    string roomId = 2;
+    string answer = 3;
+}
+
+message LeaveReq {
+    string roomId = 2;
+}
+
+message LeaveResp {
+    SignalResult result = 1;
+}
+
+message PushUserJoin {
+    string userId = 1;
+}
+
+message PushUserLeave {
+    string userId = 1;
+}
+
+message OfferReq {
+    string offer = 1;
+}
+
+message OfferResp {
+    string answer = 1;
+}
+
+message PushOffer {
+    string offer = 1;
+}
+
+message AnswerMsg {
+    string answer = 1;
+}
+
+message PushUserAnswer {
+    string answer = 1;
+}
+
+message TrickleMsg {
+    string trickle = 1;
+}
+
+message MessageReq {
+    string msg = 1;
+}
+
+message MessageResp {
+    string result = 1;
+}
+
+message CallReq {
+    string callId = 1;
+    string targetId = 2;
+}
+
+message CallResp {
+    SignalResult result = 1;
+    string roomId = 2;
+}
+
+message PushCall {
+    string callId = 1;
+    string targetId = 2;
+    string roomId = 3;
+}
+
+message AcceptReq {
+    string callId = 1;
+    string targetId = 2;
+    string roomId = 3;
+}
+
+message AcceptResp {
+    SignalResult result = 1;
+    string roomId = 2;
+}
+
+//接听结果  接通、拒绝
+message CallResult {
+    string callId = 1;
+    string targetId = 2;
+    string roomId = 3;
+    SignalResult result = 5;
+}
+
+message RejectReq {
+    string callId = 1;
+    string targetId = 2;
+    string roomId = 3;
+}
+
+message RejectResp {
+    SignalResult result = 1;
+}
+
+message HangupReq {
+    string callId = 1;
+    string targetId = 2;
+    string roomId = 3;
+}
+
+message HangupResp {
+    SignalResult result = 1;
+}
+
+//挂断推送
+message PushHangup {
+    string callId = 1;
+    string targetId = 2;
+    string roomId = 3;
+}
+
+// message Empty {}
+
+// service Signal {
+//     rpc Message (MessageReq) returns (MessageResp) {}
+//     rpc JoinRoom (JoinReq) returns (JoinResp) {}
+//     rpc LeaveRoom (LeaveReq) returns (LeaveResp) {}
+//     rpc UserJoin (PushUserJoin) returns (Empty) {}
+//     rpc UserLeave (PushUserLeave) returns (Empty) {}
+//     rpc OnOffer (Offer) returns (Empty) {}
+//     rpc UserOffer (PushUserOffer) returns (Empty) {}
+//     rpc OnAnswer (Answer) returns (Empty) {}
+//     rpc UserAnswer (PushUserAnswer) returns (Empty) {}
+//     rpc OnTrickle (Trickle) returns (Empty) {}
+// }

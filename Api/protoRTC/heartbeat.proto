@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option go_package = "./protocol"; // 包名声明符
+
+enum Heartbeat {
+    IdReq = 0;
+    IdResp = 1;
+}
+

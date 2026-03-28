@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option go_package = "./protocol"; // 包名声明符
+
+enum User {
+    IdGetInfoReq = 0;     //获取用户信息
+    IdGetInfoResp = 1;     //
+}
+
+message GetInfoReq {}
+
+message GetInfoResp {
+    string userId = 1;
+}

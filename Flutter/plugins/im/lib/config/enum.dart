@@ -1,0 +1,317 @@
+enum IMMessageOperationPolicy {
+  /// 本地
+  local,
+
+  /// 远端
+  remote,
+
+  /// 本地和远端
+  localRemote,
+}
+
+enum IMVIVOPushType {
+  /// 运营消息
+  operate,
+
+  /// 系统消息
+  system,
+}
+
+enum IMSentStatus {
+  /// 发送中
+  sending,
+
+  /// 发送失败
+  failed,
+
+  /// 已发送
+  sent,
+
+  /// 对方已接收
+  received,
+
+  /// 对方已读
+  read,
+
+  /// 对方已销毁
+  destroyed,
+
+  /// 对方已取消
+  canceled,
+}
+
+enum IMPushNotificationQuietHoursLevel {
+  /// 未设置。如未设置，SDK会依次查询消息所属群的用户级别免打扰设置及其他非用户级别设置，再判断是否需要推送通知。
+  none,
+
+  /// 与融云服务端断开连接后，当前用户仅在指定时段内针对指定会话中提及（@）当前用户和全体群成员的消息接收通知。
+  mentionMessage,
+
+  /// 当前用户在指定时段内针对任何消息都不接收推送通知。
+  blocked,
+}
+
+enum IMMessageDirection {
+  /// 发送方
+  send,
+
+  /// 接收方
+  receive,
+}
+
+enum IMReceivedStatus {
+  /// 未读
+  unread,
+
+  /// 已读
+  read,
+
+  /// 已听
+  listened,
+
+  /// 已下载
+  downloaded,
+
+  /// 该消息已经被其他登录的多端收取过。（即该消息已经被其他端收取过后。当前端才登录，并重新拉取了这条消息。客户可以通过这个状态更新UI，比如不再提示）
+  retrieved,
+
+  /// 该消息是被多端同时收取的。（即其他端正同时登录，一条消息被同时发往多端。客户可以通过这个状态值更新自己的某些UI状态）。
+  multipleReceive,
+}
+
+enum IMChatRoomMemberActionType {
+  /// 未知
+  unknown,
+
+  /// 已加入
+  join,
+
+  /// 已离开
+  leave,
+}
+
+enum IMPushNotificationLevel {
+  /// 与融云服务端断开连接后，当前用户可针对指定类型会话中的所有消息接收通知。
+  allMessage,
+
+  /// 未设置。未设置时均为此初始状态。
+  none,
+
+  /// 与融云服务端断开连接后，当前用户仅针对指定类型的会话中提及（@）当前用户和全体群成员的消息接收通知。
+  mention,
+
+  /// 与融云服务端断开连接后，当前用户仅针对指定类型的会话中提及（@）当前用户的消息接收通知。例如：张三只会接收“@张三Hello”的消息的通知。
+  mentionUsers,
+
+  /// 与融云服务端断开连接后，当前用户仅针对指定类型的会话中提及（@）全部群成员的消息接收通知。
+  mentionAll,
+
+  /// 当前用户针对指定类型的会话中的任何消息都不接收推送通知。
+  blocked,
+}
+
+enum IMMessageType {
+  /// 无效类型
+  unknown,
+
+  /// 自定义
+  custom,
+
+  /// 文本
+  text,
+
+  /// 语音
+  voice,
+
+  /// 图片
+  image,
+
+  /// 文件
+  file,
+
+  /// 小视频
+  sight,
+
+  /// GIF图
+  gif,
+
+  /// 撤回
+  recall,
+
+  /// 引用
+  reference,
+
+  /// 命令
+  command,
+
+  /// 命令通知
+  commandNotification,
+
+  /// 位置消息
+  location,
+
+  /// 用户自定义消息
+  userCustom,
+}
+
+enum IMMessageBlockType {
+  /// 未知
+  unknown,
+
+  /// 全局敏感词：命中了融云内置的全局敏感词
+  global,
+
+  /// 自定义敏感词拦截：命中了客户在融云自定义的敏感词
+  custom,
+
+  /// 第三方审核拦截：命中了第三方（数美）或模板路由决定不下发的状态
+  thirdParty,
+}
+
+enum IMTimeOrder {
+  /// 时间递减
+  before,
+
+  /// 时间递增
+  after,
+}
+
+enum IMCustomMessagePolicy {
+  /// 客户端不存储，支持离线消息机制，不计入未读消息数
+  command,
+
+  /// 客户端存储，支持离线消息机制，且存入服务端历史消息，计入未读消息数
+  normal,
+
+  /// 客户端不存储，服务端不存储，不计入未读消息数
+  status,
+
+  /// 客户端存储，支持离线消息机制，且存入服务端历史消息，不计入未读消息数
+  storage,
+}
+
+enum IMChatRoomStatus {
+  /// 聊天室被重置
+  reset,
+
+  /// 用户调用IMServerAPI手动销毁聊天室
+  destroyManual,
+
+  /// IMServer自动销毁聊天室
+  destroyAuto,
+}
+
+enum IMConversationType {
+  /// 暂不支持，SDK保留类型，开发者不可使用
+  invalid,
+
+  /// 单聊会话
+  private,
+
+  /// 群聊会话
+  group,
+
+  /// 聊天室会话
+  chatroom,
+
+  /// 系统会话
+  system,
+
+  /// 超级群会话
+  ultraGroup,
+}
+
+enum IMErrorCode {
+  success,
+  paramError,
+  engineDestroyed,
+  nativeOperationError,
+  resultUnknown,
+}
+
+enum IMUltraGroupTypingStatus {
+  /// 正在输入文本
+  text,
+}
+
+enum IMMentionedType {
+  /// @所有人
+  all,
+
+  /// @指定的人
+  part,
+}
+
+enum IMChatRoomEntriesOperationType {
+  /// 更新操作
+  update,
+
+  /// 删除操作
+  remove,
+}
+
+enum IMLogLevel {
+  /// 不输出任何日志
+  none,
+
+  /// 只输出错误的日志
+  error,
+
+  /// 输出错误和警告的日志
+  warn,
+
+  /// 输出错误、警告和一般的日志
+  info,
+
+  /// 输出输出错误、警告和一般的日志以及debug日志
+  debug,
+
+  /// 输出所有日志
+  verbose,
+}
+
+enum IMBlacklistStatus {
+  /// 未知
+  unknown,
+
+  /// 在黑名单中
+  inBlacklist,
+
+  /// 不在黑名单
+  notInBlacklist,
+}
+
+enum IMConnectionStatus {
+  /// 网络不可用
+  networkUnavailable,
+
+  /// 连接成功
+  connected,
+
+  /// 连接中
+  connecting,
+
+  /// 未连接
+  unconnected,
+
+  /// 用户账户在其他设备登录，本机会被踢掉线
+  kickedOfflineByOtherClient,
+
+  /// Token不正确
+  tokenIncorrect,
+
+  /// 用户被开发者后台封禁
+  connUserBlocked,
+
+  /// 用户主动调用disconnect或logout接口断开连接
+  signOut,
+
+  /// 连接暂时挂起（多是由于网络问题导致），SDK会在合适时机进行自动重连
+  suspend,
+
+  /// 自动连接超时，SDK将不会继续连接，用户需要做超时处理，再自行调用connectWithToken接口进行连接
+  timeout,
+
+  /// 异常情况
+  unknown,
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>WebSocket</title>
+        <base />
+        <script src="js/jquery-3.6.3.min.js"></script>
+        <style>
+            body {
+                padding: 20px;
+            }
+            #console {
+                height: 450px;
+                overflow: auto;
+            }
+            .username-msg {
+                color: orange;
+            }
+            .connect-msg {
+                color: green;
+            }
+            .disconnect-msg {
+                color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>WebSocket</h2>
+        <div style="border: 1px">
+            <label>url:</label
+            ><input type="text" id="url" value="ws://localhost:9999/ws" />
+            <br />
+            <label>userId:</label><input type="text" id="userId" value="111" />
+            <br />
+            <button id="connect">connect</button>
+            <button id="disconnect">disconnect</button>
+        </div>
+        <br />
+        <div style="border: 1px">
+            <label>code:</label><input type="text" id="code" />
+            <br />
+            <label>data:</label><br /><textarea
+                id="data"
+                maxlength="1000"
+                cols="30"
+                rows="5"
+            ></textarea>
+            <br />
+            <button id="send">send</button>
+        </div>
+        <br />
+        <div id="console" class="well"></div>
+    </body>
+    <script type="text/javascript">
+        var socket;
+        var errorCount = 0;
+        var isConnected = false;
+        var maxError = 5;
+        var room = "test-room";
+
+        function connect(url, userId) {
+            if (url == "" || url == null || url == undefined) {
+                url = "http://localhost:9999/ws";
+            }
+
+            if (userId == "" || userId == null || userId == undefined) {
+                userId = 1111;
+            }
+
+            var socketUrl = url + "?userId=" + userId;
+            console.log(socketUrl);
+            if (socket != null) {
+                socket.close();
+                socket = null;
+            }
+            socket = new WebSocket(socketUrl);
+            //打开事件
+            socket.onopen = function () {
+                isConnected = true;
+                console.log("websocket已打开");
+                serverOutput(
+                    '<span class="connect-msg"><font color="blue">' +
+                        getNowTime() +
+                        "&nbsp;</font>websocket连接成功</span>"
+                );
+                errorCount = 0;
+                //socket.send("这是来自客户端的消息" + location.href + new Date());
+            };
+            //获得消息事件
+            socket.onmessage = function (msg) {
+                var serverMsg = "收到服务端信息：" + msg.data;
+                console.log(serverMsg);
+                output(
+                    '<span class="username-msg"><font color="blue">' +
+                        getNowTime() +
+                        "&nbsp;</font>" +
+                        serverMsg +
+                        " </span>"
+                );
+                //发现消息进入    开始处理前端触发逻辑
+            };
+            //关闭事件
+            socket.onclose = function () {
+                console.log("websocket已关闭");
+                isConnected = false;
+                serverOutput(
+                    '<span class="disconnect-msg"><font color="blue">' +
+                        getNowTime() +
+                        "&nbsp;</font>" +
+                        "websocket已关闭! </span>"
+                );
+            };
+            //发生了错误事件
+            socket.onerror = function () {
+                console.log("websocket发生了错误");
+                isConnected = false;
+                serverOutput(
+                    '<span class="disconnect-msg"><font color="blue">' +
+                        getNowTime() +
+                        "&nbsp;</font>" +
+                        "websocket错误! </span>"
+                );
+            };
+        }
+
+        function output(message) {
+            var element = $("<div>" + " " + message + "</div>");
+            $("#console").prepend(element);
+        }
+
+        function serverOutput(message) {
+            var element = $("<div>" + message + "</div>");
+            $("#console").prepend(element);
+        }
+
+        $("#connect").click(function () {
+            if (!isConnected) {
+                var url = $("#url").val();
+                var userId = $("#userId").val();
+                connect(url, userId);
+            }
+        });
+
+        $("#disconnect").click(function () {
+            if (isConnected) {
+                socket.disconnect();
+            }
+        });
+
+        $("#send").click(function () {
+            var code = $("#code").val();
+            var data = $("#data").val();
+            var msg = '{"code":' + code + ',"data":"' + data + '"}';
+            console.log(msg);
+            socket.send(msg);
+
+            serverOutput(
+                '<span class="connect-msg"><font color="blue">' +
+                    getNowTime() +
+                    "&nbsp;</font>" +
+                    "发送消息-" +
+                    msg +
+                    " </span>"
+            );
+        });
+        function getNowTime() {
+            var date = new Date();
+            var year = date.getFullYear(); //获取当前年份
+            var mon = date.getMonth() + 1; //获取当前月份
+            var da = date.getDate(); //获取当前日
+            var h = date.getHours(); //获取小时
+            var m = date.getMinutes(); //获取分钟
+            var s = date.getSeconds(); //获取秒
+            var ms = date.getMilliseconds();
+            var d = document.getElementById("Date");
+            var date =
+                year +
+                "/" +
+                mon +
+                "/" +
+                da +
+                " " +
+                h +
+                ":" +
+                m +
+                ":" +
+                s +
+                ":" +
+                ms;
+            return date;
+        }
+    </script>
+</html>

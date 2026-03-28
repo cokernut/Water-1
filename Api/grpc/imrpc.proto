@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+option go_package = "/grpc"; // 包名声明符
+
+message RegisterReq {
+    int64 appUserId = 1;
+}
+
+message RegisterResp {
+    int64 appUserId = 1;
+    int64 imUserId = 2;
+    string imUserToken = 3;
+}
+
+message GetTokenReq {
+    string imUserId = 1;
+}
+
+message GetTokenResp {
+    string token = 1;
+}
+
+message RefreshTokenReq {
+    string token = 1;
+}
+
+message RefreshTokenResp {
+    string token = 1;
+}
+
+message Empty {}
+
+service IMRpc {
+    rpc Register (RegisterReq) returns (RegisterResp) {}
+    rpc GetToken (GetTokenReq) returns (GetTokenResp) {}
+    rpc RefreshToken (RefreshTokenReq) returns (RefreshTokenResp) {}
+}

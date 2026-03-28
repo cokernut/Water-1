@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+// option go_package = ".;rpc"; // 包名声明符
+option go_package = "./protocol"; // 包名声明符
+
+enum Msg {
+    IdSendMsgReq = 0;     //发消息
+    IdSendMsgResp = 1;     //
+    IdPushMsg = 2;
+}
+
+message SendMsgReq {
+    string sendId = 1;
+    string targetId = 2;
+    int32 messageType = 3;
+    string content = 4;
+    string extend = 5;
+}
+
+message SendMsgResp {
+    string messageId = 1;
+}
+
+message PushMsg {
+    string sendId = 1;
+    string targetId = 2;
+    string messageId = 3;
+    int32 messageType = 4;
+    string content = 5;
+    string extend = 6;
+    string time = 7;
+}

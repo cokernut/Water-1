@@ -1,0 +1,14 @@
+{
+    "appName":"Water",
+    "next":"下一步",
+    "cancel":"取消",
+    "confirm":"确定",
+    "close":"关闭",
+    "message":"消息",
+    "tips":"提示",
+    "success":"成功",
+    "fail":"失败",
+    "loading":"正在加载",
+    "server_error":"服务器异常",
+    "unknown_user":"未知用户"
+}
